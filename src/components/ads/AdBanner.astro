@@ -1,0 +1,46 @@
+---
+/**
+ * AdBanner — renders a synchronous iframe banner ad unit.
+ *
+ * Uses `is:inline` so Astro preserves execution order: `atOptions` must be
+ * set on `window` immediately before the external tag script runs.
+ */
+interface Props {
+  variant: '300x250' | '728x90';
+  class?: string;
+}
+
+const AD_UNITS = {
+  '300x250': {
+    key: 'b6fa713e868442e16a69d9b515fd51ed',
+    width: 300,
+    height: 250,
+  },
+  '728x90': {
+    key: '10af4a260de1e8929aaf01ffa62d069f',
+    width: 728,
+    height: 90,
+  },
+} as const;
+
+const { variant, class: className = '' } = Astro.props;
+const unit = AD_UNITS[variant];
+const src = `https://bauval.org/22/${unit.key}`;
+const optionsScript = `atOptions = {
+  'key' : '${unit.key}',
+  'format' : 'iframe',
+  'height' : ${unit.height},
+  'width' : ${unit.width},
+  'params' : {}
+};`;
+---
+
+<div class:list={['not-prose flex w-full justify-center overflow-x-auto', className]}>
+  <div
+    class="flex shrink-0 items-center justify-center"
+    style={`min-width: ${unit.width}px; min-height: ${unit.height}px;`}
+  >
+    <script is:inline set:html={optionsScript} />
+    <script is:inline data-cfasync="false" src={src} />
+  </div>
+</div>

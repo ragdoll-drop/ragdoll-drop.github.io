@@ -11,6 +11,7 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
+import AdBanner from '../components/ads/AdBanner.astro';
 import FaqAccordion from '../components/ui/FaqAccordion.astro';
 import Steps from '../components/ui/Steps.astro';
 import DataTable from '../components/ui/DataTable.astro';
@@ -153,6 +154,8 @@ if (page.schema === 'HowTo' && stepsSections.length) {
           </p>
         </header>
 
+        <AdBanner variant="728x90" class="mt-8" />
+
         <div class="prose mt-10">
           {page.sections.map((section) => (
             <section class="mb-10">
@@ -184,6 +187,8 @@ if (page.schema === 'HowTo' && stepsSections.length) {
             </section>
           ))}
         </div>
+
+        <AdBanner variant="300x250" class="mt-10" />
 
         {page.faqs && <FaqAccordion items={page.faqs} title={t('common.faqTitle')} />}
 
